@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cogdoctor"
+version = "1.0.0"
+description = "Static health-checker for discord.py bots: missing setup(), blocking calls in async handlers, duplicate commands, missing intents, hardcoded tokens."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Krrish" }]
+keywords = ["discord.py", "discord-bot", "linter", "static-analysis", "cogs"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Chat",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+cogdoctor = "cogdoctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/codewithkrrish/cogdoctor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
